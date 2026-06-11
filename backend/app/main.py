@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routes import jobs
-
+from app.models import job
+from app.database import Base, engine
 
 app = FastAPI()
 
@@ -12,4 +13,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+Base.metadata.create_all(bind=engine)
+
 app.include_router(jobs.router)
+
